@@ -5,6 +5,10 @@ k3s-01 runs a single-node k3s cluster with containerd and a separate disk for lo
 
 Design and sizing rationale: [`docs/architecture/k3s-node-plan.md`](../architecture/k3s-node-plan.md).
 
+The `common` role is deliberately **not** applied: it installs Docker, and k3s
+runs its own containerd — two container runtimes on one host is confusion
+waiting to happen. The role carries common's QoL tasks itself.
+
 ---
 
 ## Deploy order
@@ -144,6 +148,26 @@ Things worth noticing while it runs:
 export KUBECONFIG=~/.kube/k3s-01.yaml   # or pass --kubeconfig per command
 kubectl get nodes -o wide
 ```
+
+### k9s from the Mac
+
+Install with `brew install k9s`, then open a read-only view across namespaces:
+
+```bash
+k9s --kubeconfig ~/.kube/k3s-01.yaml --readonly -A
+```
+
+Use `:nodes` for node status, `:pods` for workloads, `l` for the selected pod's
+logs, `d` for details/events, `?` for help, and `:quit` to exit.
+
+- Pass the kubeconfig explicitly; it is a separate file, not necessarily the
+  default `~/.kube/config`. The cluster API must be reachable at
+  `*.*.*.*:6443` from the Mac (internal LAN or a routed VPN).
+- The k3s kubeconfig grants cluster-admin access. `--readonly` prevents changes
+  through k9s; it does **not** restrict the credential's Kubernetes permissions.
+- The existing metrics-server supplies live CPU/memory usage. k9s shows
+  Kubernetes state, not Proxmox host health or historical monitoring; use
+  Prometheus/Grafana for history and alerts.
 
 ### Upgrading k3s
 

@@ -177,7 +177,7 @@ configuration via its REST API, host network config) into code.
 - [Network diagram](docs/network/diagram.md) - redacted
 - [Home automation design](docs/home_automation/home-automation.md)
 - Runbooks: [Home Automation](docs/runbooks/homeautomation-vm.md) · [Jellyfin](docs/runbooks/jellyfin-lxc.md) · [Monitoring](docs/runbooks/monitoring-lxc.md) · [Periscope](docs/runbooks/periscope.md) · [Service-health collector](docs/runbooks/service-health-collector.md) · [NUT](docs/runbooks/nut-server-lxc.md) · [TrueNAS](docs/runbooks/truenas-vm.md) · [pve-01 host](docs/runbooks/pve-01-host.md) · [pve-01 network](docs/runbooks/pve-01-network.md) · [pve-01 rebuild](docs/runbooks/pve-01-rebuild.md) · [pve-01 backups](docs/runbooks/pve-01-backups.md) · [k3s](docs/runbooks/k3s-vm.md)
-- Journal: [TrueNAS SATA passthrough fault](docs/journal/2026-08-01-truenas-sata-passthrough-fault.md) · [HA VLAN 39 outage](docs/journal/2026-07-20-homeautomation-vm-vlan6-outage.md) · [Slow LXC SSH](docs/journal/2026-04-13-lxc-ssh-slow.md) · [pve-01 VLAN trunk fix](docs/journal/2026-04-08-pve-01-network-fix.md) · [TrueNAS VLAN tag after upgrade](docs/journal/2026-04-17-pve-01-vlan-fix-truenas.md)
+- Journal: [TrueNAS datalake over NFS](docs/journal/2026-11-12-datalake-nfs.md) · [TrueNAS SATA passthrough fault](docs/journal/2026-08-01-truenas-sata-passthrough-fault.md) · [HA VLAN 39 outage](docs/journal/2026-07-20-homeautomation-vm-vlan6-outage.md) · [Slow LXC SSH](docs/journal/2026-04-13-lxc-ssh-slow.md) · [pve-01 VLAN trunk fix](docs/journal/2026-04-08-pve-01-network-fix.md) · [TrueNAS VLAN tag after upgrade](docs/journal/2026-04-17-pve-01-vlan-fix-truenas.md)
 
 ---
 
