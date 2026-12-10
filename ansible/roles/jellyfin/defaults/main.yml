@@ -2,7 +2,10 @@
 # TrueNAS NFS source — pool: spinners-01, dataset: media
 jellyfin_truenas_nfs_server: "*.*.*.*"
 jellyfin_truenas_nfs_path: "/mnt/spinners-01/media"
-jellyfin_nfs_options: "defaults,ro,_netdev,nofail,x-systemd.automount"
+# noauto: mounted by media-mount.service (tasks/main.yml), which retries until
+# TrueNAS is up. x-systemd.automount needs /dev/autofs, absent under LXC 7.
+# retry=0: one attempt per service run; the service does the retrying.
+jellyfin_nfs_options: "defaults,ro,_netdev,nofail,noauto,retry=0"
 
 jellyfin_media_mount: /mnt/media
 jellyfin_data_dir: /var/lib/jellyfin

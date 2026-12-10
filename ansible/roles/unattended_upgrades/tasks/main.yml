@@ -1,0 +1,39 @@
+---
+# Daily Debian security updates on guests. pve-01 is deliberately excluded:
+# Proxmox needs `apt full-upgrade`, and kernel/ZFS updates need a planned reboot.
+# No automatic reboot here either; node_reboot_required in Prometheus shows
+# which guests are waiting for one.
+
+- name: Install unattended-upgrades
+  apt:
+    name: unattended-upgrades
+    state: present
+    update_cache: true
+
+- name: Enable daily package list refresh and unattended upgrade run
+  copy:
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      // Managed by Ansible (unattended_upgrades role).
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+    owner: root
+    group: root
+    mode: "0644"
+
+# 50unattended-upgrades (package default) also allows point-release updates
+# (label=Debian). #clear drops its list so only the security archive applies;
+# Docker and other third-party repos stay manual.
+- name: Restrict unattended upgrades to the Debian security archive
+  copy:
+    dest: /etc/apt/apt.conf.d/52unattended-upgrades-local
+    content: |
+      // Managed by Ansible (unattended_upgrades role).
+      #clear Unattended-Upgrade::Origins-Pattern;
+      Unattended-Upgrade::Origins-Pattern {
+              "origin=Debian,codename=${distro_codename}-security,label=Debian-Security";
+      };
+      Unattended-Upgrade::Automatic-Reboot "false";
+    owner: root
+    group: root
+    mode: "0644"

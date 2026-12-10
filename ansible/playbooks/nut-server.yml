@@ -5,6 +5,7 @@
 
   roles:
     - common
+    - unattended_upgrades
     - nut
     - node_exporter
     - nut_exporter

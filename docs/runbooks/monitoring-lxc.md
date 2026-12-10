@@ -1,7 +1,7 @@
 # Monitoring LXC — pve-01
 
-monitoring-01 runs the Ansible-managed Prometheus/Grafana Compose stack plus pve-exporter, the status-page nginx and periscope.
-Prometheus collects guest and host metrics; follow the linked exporter and periscope runbooks for their prerequisites.
+monitoring-01 runs the Ansible-managed Prometheus/Grafana Compose stack plus Alertmanager, pve-exporter, the status-page nginx and periscope.
+Prometheus collects guest and host metrics; Alertmanager sends firing and resolved alerts to the ntfy app via ntfy.sh (outbound only; setup and topic in [pve-01-host.md](pve-01-host.md#alerts)). Follow the linked exporter and periscope runbooks for their prerequisites.
 
 See [pve-exporter.md](pve-exporter.md), [pve-status.md](pve-status.md) and [periscope.md](periscope.md).
 
@@ -33,7 +33,7 @@ ansible-playbook playbooks/monitoring.yml
 
 Ansible will:
 - Install Docker CE and docker-compose-plugin from Docker's official apt repo
-- Deploy `/opt/monitoring/docker-compose.yml` and `/opt/monitoring/prometheus.yml`
+- Deploy `/opt/monitoring/docker-compose.yml`, `prometheus.yml`, `alerts.yml` and `alertmanager.yml` (the ntfy topic comes from vaulted `ntfy_topic` in `host_vars/monitoring-01.yml`)
 - Start the stack with `docker compose up -d`
 
 ### 4. Verify
@@ -42,11 +42,13 @@ Ansible will:
 # from any host on VLAN 27
 curl -s http://*.*.*.*:9090/-/healthy   # Prometheus
 curl -s http://*.*.*.*:3000/api/health  # Grafana
+curl -s http://*.*.*.*:9093/-/healthy   # Alertmanager
 ```
 
 Or open in a browser:
 - Grafana → `http://*.*.*.*:3000` (`admin` / vaulted `grafana_admin_password`)
 - Prometheus → `http://*.*.*.*:9090`
+- Alertmanager → `http://*.*.*.*:9093` (silences)
 
 ---
 

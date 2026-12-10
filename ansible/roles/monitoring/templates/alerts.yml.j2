@@ -52,3 +52,32 @@ groups:
         annotations:
           summary: "NVMe metrics on {{ '{{ $labels.nodename }}' }} not updated for 30m"
           description: "The nvme-metrics timer on the Proxmox host is failing — check `systemctl status nvme-metrics.service`."
+
+  - name: truenas
+    rules:
+      - alert: TrueNASPoolNotOnline
+        # health="UNKNOWN" means the VM didn't answer; TrueNASUnreachable covers that.
+        expr: truenas_zpool_online{health!="UNKNOWN"} == 0
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: "TrueNAS pool {{ '{{ $labels.pool }}' }} is {{ '{{ $labels.health }}' }}"
+          description: "Expected pool not imported or not ONLINE. NFS (Jellyfin media, backups, datalake) is affected. Check `zpool status` in VM 100 and DMAR faults on pve-01."
+
+      - alert: TrueNASUnreachable
+        expr: truenas_guest_agent_up == 0
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: "TrueNAS VM not answering the guest agent for 15m"
+          description: "VM 100 is stopped or hung. It has no onboot, so after a pve-01 reboot start it with `qm start 100`."
+
+      - alert: TrueNASMetricsStale
+        expr: time() - node_textfile_mtime_seconds{file="truenas.prom"} > 900
+        labels:
+          severity: warning
+        annotations:
+          summary: "TrueNAS pool metrics on {{ '{{ $labels.nodename }}' }} not updated for 15m"
+          description: "Check `systemctl status truenas-pool-metrics.service` on pve-01."

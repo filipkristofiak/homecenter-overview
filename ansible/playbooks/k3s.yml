@@ -7,4 +7,5 @@
   # redundant next to k3s's containerd. The k3s role carries common's QoL tasks.
   roles:
     - k3s
+    - unattended_upgrades
     - node_exporter

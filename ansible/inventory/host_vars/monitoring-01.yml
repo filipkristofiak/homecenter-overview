@@ -1,0 +1,4 @@
+---
+# Host-only secrets for monitoring-01, stored as inline ansible-vault values
+# (ansible-vault encrypt_string --stdin-name <var>):
+#   ntfy_topic   # random ntfy.sh topic for Alertmanager; the name is the only access control

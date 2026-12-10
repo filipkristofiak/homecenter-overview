@@ -5,6 +5,7 @@
 
   roles:
     - common
+    - unattended_upgrades
     - homeassistant
     - role: periscope_collector
       vars:

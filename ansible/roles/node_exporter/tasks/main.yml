@@ -56,3 +56,24 @@
     mode: "0644"
   loop: *node_exporter_debian_collectors
   notify: Reload systemd for collector drop-ins
+
+# prometheus-node-exporter-collectors pulls in ipmitool (→ openipmi) and nvme-cli
+# (→ nvmf-autoconnect). No host has an IPMI device or NVMe-oF targets, so both
+# units fail at every boot and pollute node_systemd_unit_state{state="failed"}.
+- name: Gather service facts for unit masking
+  service_facts:
+
+- name: Mask units for hardware these hosts do not have
+  systemd:
+    name: "{{ item }}"
+    enabled: false
+    masked: true
+  loop: "{{ node_exporter_masked_units | select('in', ansible_facts.services) | list }}"
+
+# Masking does not clear a unit's failed state; reset-failed errors on units
+# that are not failed, so reset only those that are.
+- name: Clear the failed state of masked units
+  shell: "systemctl is-failed --quiet {{ item }} && systemctl reset-failed {{ item }} && echo reset || true"
+  loop: "{{ node_exporter_masked_units | select('in', ansible_facts.services) | list }}"
+  register: node_exporter_reset
+  changed_when: "'reset' in node_exporter_reset.stdout"

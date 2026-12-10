@@ -47,6 +47,41 @@
     state: mounted
   notify: Restart jellyfin
 
+# TrueNAS has no onboot and starts after this container, so a boot-time mount
+# fails. This unit retries every 30 s until the share mounts; a waiting retry is
+# "activating", not a failed unit.
+- name: Deploy media mount retry service
+  copy:
+    dest: /etc/systemd/system/media-mount.service
+    content: |
+      # Managed by Ansible (jellyfin role).
+      [Unit]
+      Description=Mount {{ jellyfin_media_mount }} from TrueNAS, retrying until it is reachable
+      Wants=network-online.target
+      After=network-online.target
+      StartLimitIntervalSec=0
+
+      [Service]
+      Type=oneshot
+      RemainAfterExit=yes
+      ExecStart=/bin/sh -c 'mountpoint -q {{ jellyfin_media_mount }} || mount {{ jellyfin_media_mount }}'
+      TimeoutStartSec=2min
+      Restart=on-failure
+      RestartSec=30
+
+      [Install]
+      WantedBy=multi-user.target
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Enable media mount retry service (daemon-reload also drops the old automount unit)
+  systemd:
+    name: media-mount.service
+    enabled: true
+    state: started
+    daemon_reload: true
+
 - name: Enable and start jellyfin
   systemd:
     name: jellyfin

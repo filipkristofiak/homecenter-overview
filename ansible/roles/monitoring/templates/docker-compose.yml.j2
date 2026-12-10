@@ -15,6 +15,16 @@ services:
       - --storage.tsdb.retention.time={{ prometheus_retention }}
       - --web.enable-lifecycle
 
+  alertmanager:
+    image: prom/alertmanager:{{ alertmanager_image_tag }}
+    container_name: alertmanager
+    restart: unless-stopped
+    ports:
+      - "{{ alertmanager_port }}:9093"
+    volumes:
+      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager_data:/alertmanager
+
   pve-exporter:
     image: prompve/prometheus-pve-exporter:{{ pve_exporter_image_tag }}
     container_name: pve-exporter
@@ -62,3 +72,4 @@ services:
 volumes:
   prometheus_data:
   grafana_data:
+  alertmanager_data:

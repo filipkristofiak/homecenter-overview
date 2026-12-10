@@ -29,6 +29,21 @@
     enabled: true
     state: started
 
+# prometheus-node-exporter-collectors (pulled in by node_exporter) ships its own
+# NVMe collector writing the same nvme.prom with different metric names
+# (*_ratio). Two writers made the series flap and blinded the alert rules.
+# Stop before masking: masking a running timer leaves it in the "failed" state.
+- name: Stop and disable Debian's competing NVMe collector timer
+  systemd:
+    name: prometheus-node-exporter-nvme.timer
+    enabled: false
+    state: stopped
+
+- name: Mask Debian's competing NVMe collector timer
+  systemd:
+    name: prometheus-node-exporter-nvme.timer
+    masked: true
+
 - name: Deploy NVMe metrics collector script
   template:
     src: nvme-metrics.j2
@@ -53,4 +68,30 @@
 
 - name: Run initial NVMe metrics collection
   command: /usr/local/bin/nvme-metrics
+  changed_when: false
+
+- name: Deploy TrueNAS pool health collector script
+  template:
+    src: truenas-pool-metrics.j2
+    dest: /usr/local/bin/truenas-pool-metrics
+    mode: "0755"
+
+- name: Deploy truenas-pool-metrics systemd units
+  copy:
+    src: "{{ item }}"
+    dest: "/etc/systemd/system/{{ item }}"
+    mode: "0644"
+  loop:
+    - truenas-pool-metrics.service
+    - truenas-pool-metrics.timer
+
+- name: Enable truenas-pool-metrics timer
+  systemd:
+    name: truenas-pool-metrics.timer
+    enabled: true
+    state: started
+    daemon_reload: true
+
+- name: Run initial TrueNAS pool collection
+  command: /usr/local/bin/truenas-pool-metrics
   changed_when: false

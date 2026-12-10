@@ -130,7 +130,10 @@ exporter authenticates with a revocable read-only token rather than a user passw
   dataset on the TrueNAS pool — off the NVMe that runs everything, with the untested
   restore and the remaining gaps written down rather than glossed over
 - **Observability**: the Prometheus/Grafana stack described above, monitoring
-  everything including itself
+  everything including itself; Alertmanager pushes alerts (drive health, TrueNAS pool
+  state) to a phone through ntfy.sh, outbound-only with nothing exposed
+- **Patching**: guests install Debian security updates daily via unattended-upgrades;
+  the Proxmox host is upgraded by hand in a planned window, with the kernel pinned
 - **Service health**: Periscope, a LAN-only dashboard and TUI on the monitoring
   container, checks every guest against a contract derived from the architecture
   diagrams — HTTP/TCP probes, Prometheus series, and a textfile collector on the HA VM
@@ -177,7 +180,7 @@ configuration via its REST API, host network config) into code.
 - [Network diagram](docs/network/diagram.md) - redacted
 - [Home automation design](docs/home_automation/home-automation.md)
 - Runbooks: [Home Automation](docs/runbooks/homeautomation-vm.md) · [Jellyfin](docs/runbooks/jellyfin-lxc.md) · [Monitoring](docs/runbooks/monitoring-lxc.md) · [Periscope](docs/runbooks/periscope.md) · [Service-health collector](docs/runbooks/service-health-collector.md) · [NUT](docs/runbooks/nut-server-lxc.md) · [TrueNAS](docs/runbooks/truenas-vm.md) · [pve-01 host](docs/runbooks/pve-01-host.md) · [pve-01 network](docs/runbooks/pve-01-network.md) · [pve-01 rebuild](docs/runbooks/pve-01-rebuild.md) · [pve-01 backups](docs/runbooks/pve-01-backups.md) · [k3s](docs/runbooks/k3s-vm.md)
-- Journal: [TrueNAS datalake over NFS](docs/journal/2026-11-12-datalake-nfs.md) · [TrueNAS SATA passthrough fault](docs/journal/2026-08-01-truenas-sata-passthrough-fault.md) · [HA VLAN 39 outage](docs/journal/2026-07-20-homeautomation-vm-vlan6-outage.md) · [Slow LXC SSH](docs/journal/2026-04-13-lxc-ssh-slow.md) · [pve-01 VLAN trunk fix](docs/journal/2026-04-08-pve-01-network-fix.md) · [TrueNAS VLAN tag after upgrade](docs/journal/2026-04-17-pve-01-vlan-fix-truenas.md)
+- Journal: [pve-01 upgrade to PVE 9.3](docs/journal/2026-12-10-pve-01-upgrade-9.3.md) · [Unattended guest security updates](docs/journal/2026-12-10-guests-unattended-upgrades.md) · [Hardware-less failed units](docs/journal/2026-12-10-node-exporter-mask-hwless-units.md) · [NVMe collector collision](docs/journal/2026-12-10-pve-nvme-timer-collision.md) · [TrueNAS datalake over NFS](docs/journal/2026-11-12-datalake-nfs.md) · [TrueNAS SATA passthrough fault](docs/journal/2026-08-01-truenas-sata-passthrough-fault.md) · [HA VLAN 39 outage](docs/journal/2026-07-20-homeautomation-vm-vlan6-outage.md) · [Slow LXC SSH](docs/journal/2026-04-13-lxc-ssh-slow.md) · [pve-01 VLAN trunk fix](docs/journal/2026-04-08-pve-01-network-fix.md) · [TrueNAS VLAN tag after upgrade](docs/journal/2026-04-17-pve-01-vlan-fix-truenas.md)
 
 ---
 

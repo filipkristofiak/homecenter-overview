@@ -1,0 +1,8 @@
+[Unit]
+Description=Collect TrueNAS ZFS pool health for node-exporter
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/truenas-pool-metrics
+SyslogLevel=warning
+LogLevelMax=notice

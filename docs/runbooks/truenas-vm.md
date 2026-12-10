@@ -31,9 +31,13 @@ Configure the media export in TrueNAS SCALE under **Sharing → NFS**:
 | Field | Value |
 |---|---|
 | Path | `/mnt/spinners-01/media` |
-| Networks | `*.*.*.*/24` |
+| Networks | empty |
+| Hosts | `*.*.*.*` (Jellyfin), `*.*.*.*` and `*.*.*.*` (MacBook Wi-Fi and dock; autofs `/etc/auto_nas` → `/System/Volumes/Data/nas/{movies,tv_shows}`) |
+| Read Only | on |
 | Maproot User | `root` |
 | Maproot Group | `wheel` (TrueNAS SCALE default for `root`, not `root` group) |
+
+Until 2026-12-10 the export was read-write to the whole VLAN with root not squashed. It is now read-only for every client; writes to `media` go through the SMB share `media`.
 
 The Jellyfin client mounts this export read-only; see [client-side UID mapping and mount policy](jellyfin-lxc.md#truenas-nfs-export-settings). Configure the backups export per [pve-01 backups](pve-01-backups.md#set-up-or-re-create).
 
@@ -49,6 +53,8 @@ The Jellyfin client mounts this export read-only; see [client-side UID mapping a
 
 - Don't pass through the onboard Intel controller `0000:00:17.0`: it has no FLR and causes DMAR faults ([incident](../journal/2026-08-01-truenas-sata-passthrough-fault.md)).
 - JMB582 needs `rombar=0`, otherwise the guest sees no disks ([incident](../journal/2026-08-01-truenas-sata-passthrough-fault.md)).
+- Since PVE 9.3 (QEMU 11), the JMB582 passthrough also needs kernel 7.0+. On 6.17 kernels the same DMAR write faults return even with `rombar=0`. pve-01 is pinned to a 7.0 kernel ([upgrade](../journal/2026-12-10-pve-01-upgrade-9.3.md)).
+- VM 100 has no `onboot`: after a host reboot, start it with `qm start 100` and check `zpool status spinners-01` and `showmount -e *.*.*.*`.
 - Guest and host log clocks differ, so compare timestamps with care ([incident](../journal/2026-08-01-truenas-sata-passthrough-fault.md)).
 
 ## Diagnostics

@@ -14,7 +14,7 @@ passthrough or SR-IOV into a VM/k3s node for no gain on a single-host lab.
 
 - [ ] Debian 12 template available on pve-01: [template prerequisites](pve-01-rebuild.md#3-templates-on-pve-01)
 - [ ] TrueNAS NFS share exported: pool `spinners-01`, dataset `media`, path `/mnt/spinners-01/media`
-- [ ] TrueNAS NFS export allows VLAN 27 subnet (`*.*.*.*/24`)
+- [ ] TrueNAS NFS export allows Jellyfin's IP (`*.*.*.*`) only, read-only ([export settings](truenas-vm.md#nfs-exports))
 - [ ] SSH key added to `terraform.tfvars`
 
 ---
@@ -90,7 +90,8 @@ media folders — at that point, mount read-write and revisit maproot.
 | CPU | 4 cores | Library scans and their follow-on metadata/artwork passes can saturate 2 cores and starve the API |
 | RAM | 2048 MB | Comfortable for 1-2 simultaneous streams |
 | Disk | 16 GB | OS + Jellyfin metadata, artwork, transcode temp (media is on TrueNAS) |
-| NFS mount options | `defaults,ro,_netdev,nofail,x-systemd.automount` | Read-only: Jellyfin never writes into the library (state lives in `/var/lib/jellyfin`), so the client refuses writes at the kernel level regardless of what the NFS server would permit — makes `Maproot User: root` harmless. `ro` must come *after* `defaults` — `defaults` expands to `rw,suid,dev,exec,auto,nouser,async` and options are applied left-to-right, so a leading `ro` gets silently overridden by the trailing `rw` inside `defaults`. Verify post-deploy: `findmnt -no OPTIONS /mnt/media \| grep -ow ro` |
+| NFS mount options | `defaults,ro,_netdev,nofail,noauto,retry=0` | Read-only: Jellyfin never writes into the library (state lives in `/var/lib/jellyfin`), so the client refuses writes at the kernel level regardless of what the NFS server would permit — makes `Maproot User: root` harmless. `ro` must come *after* `defaults` — `defaults` expands to `rw,suid,dev,exec,auto,nouser,async` and options are applied left-to-right, so a leading `ro` gets silently overridden by the trailing `rw` inside `defaults`. Verify post-deploy: `findmnt -no OPTIONS /mnt/media \| grep -ow ro` |
+| Mounting at boot | `media-mount.service`, retries every 30 s | TrueNAS (VM 100) has no `onboot` and comes up after this container. `x-systemd.automount` needs `/dev/autofs`, which LXC 7 (PVE 9.3) no longer provides to the container. `noauto` keeps systemd's own boot-time mount from failing; the service mounts as soon as the export is reachable. Check: `systemctl status media-mount` |
 
 Hostname naming rationale: [service naming](../architecture/naming.md).
 

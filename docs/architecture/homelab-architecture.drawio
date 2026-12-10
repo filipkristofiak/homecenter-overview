@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mxfile host="drawio" version="30.2.6">
   <diagram name="homelab-architecture">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="8" background="#101827" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="8" background="#101827" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1132" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="canvas" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#101827;strokeColor=none;" vertex="1" parent="1">
-          <mxGeometry x="0" y="0" width="1560" height="1100" as="geometry" />
+          <mxGeometry x="0" y="0" width="1560" height="1132" as="geometry" />
         </mxCell>
 
         <mxCell id="title" value="HOMECENTER  /  SINGLE-NODE HOMELAB ARCHITECTURE" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=24;fontStyle=1;fontColor=#F1F5F9;" vertex="1" parent="1">
@@ -49,15 +49,15 @@
 
         <!-- Proxmox host -->
         <mxCell id="pve" value="pve-01 — Proxmox VE host · vmbr0 VLAN-aware bridge · NVMe boot (local-lvm)" style="rounded=1;absoluteArcSize=1;arcSize=12;container=1;collapsible=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#F1F5F9;fillColor=#182439;strokeColor=#52637A;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="300" y="470" width="1140" height="380" as="geometry" />
+          <mxGeometry x="300" y="470" width="1140" height="412" as="geometry" />
         </mxCell>
 
         <!-- Server VLAN -->
         <mxCell id="srvlan" value="Server VLAN — trusted zone" style="rounded=1;absoluteArcSize=1;arcSize=12;container=1;collapsible=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#DCE5EF;fillColor=#1B2A40;strokeColor=#7F9CC0;strokeWidth=1.5;" vertex="1" parent="pve">
-          <mxGeometry x="20" y="40" width="520" height="320" as="geometry" />
+          <mxGeometry x="20" y="40" width="520" height="352" as="geometry" />
         </mxCell>
         <mxCell id="mon" value="monitoring-01 (LXC · Docker)" style="rounded=1;absoluteArcSize=1;arcSize=12;container=1;collapsible=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#DCE5EF;fillColor=#21324A;strokeColor=#B8A57A;strokeWidth=1;" vertex="1" parent="srvlan">
-          <mxGeometry x="15" y="40" width="240" height="230" as="geometry" />
+          <mxGeometry x="15" y="40" width="240" height="290" as="geometry" />
         </mxCell>
         <mxCell id="graf" value="Grafana :3000" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=#F1F5F9;fillColor=#283A50;strokeColor=#B8A57A;strokeWidth=1.5;" vertex="1" parent="mon">
           <mxGeometry x="15" y="40" width="210" height="40" as="geometry" />
@@ -67,6 +67,9 @@
         </mxCell>
         <mxCell id="pveexp" value="pve-exporter :9221&#xa;(scrapes PVE API, RO token)" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#F1F5F9;fillColor=#283A50;strokeColor=#B8A57A;strokeWidth=1.5;" vertex="1" parent="mon">
           <mxGeometry x="15" y="160" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="alertmanager" value="Alertmanager :9093" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=#F1F5F9;fillColor=#283A50;strokeColor=#B8A57A;strokeWidth=1.5;" vertex="1" parent="mon">
+          <mxGeometry x="15" y="220" width="210" height="40" as="geometry" />
         </mxCell>
         <mxCell id="jellyfin" value="jellyfin (LXC)&#xa;Jellyfin Media Server&#xa;NFS mount /mnt/media (ro)" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=#F1F5F9;fillColor=#283A50;strokeColor=#7F9CC0;strokeWidth=1.5;" vertex="1" parent="srvlan">
           <mxGeometry x="270" y="60" width="235" height="80" as="geometry" />
@@ -87,7 +90,7 @@
 
         <!-- Isolated VLAN -->
         <mxCell id="iso" value="Isolated VLAN — untrusted zone" style="rounded=1;absoluteArcSize=1;arcSize=12;container=1;collapsible=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#DCE5EF;fillColor=#1B2A40;strokeColor=#C3878E;strokeWidth=1.5;dashed=1;dashPattern=6 4;" vertex="1" parent="pve">
-          <mxGeometry x="780" y="40" width="320" height="320" as="geometry" />
+          <mxGeometry x="780" y="40" width="320" height="352" as="geometry" />
         </mxCell>
         <mxCell id="havm" value="homeautomation-01 (VM · Docker)" style="rounded=1;absoluteArcSize=1;arcSize=12;container=1;collapsible=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#DCE5EF;fillColor=#21324A;strokeColor=#C3878E;strokeWidth=1;" vertex="1" parent="iso">
           <mxGeometry x="20" y="50" width="280" height="250" as="geometry" />
@@ -102,17 +105,22 @@
           <mxGeometry x="20" y="180" width="240" height="40" as="geometry" />
         </mxCell>
 
+        <!-- External alert delivery -->
+        <mxCell id="ntfy" value="ntfy.sh → phone push&#xa;(public Internet)" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=#F1F5F9;fillColor=#283A50;strokeColor=#7F9CC0;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="345" y="952" width="220" height="60" as="geometry" />
+        </mxCell>
+
         <!-- Physical devices -->
         <mxCell id="ups" value="APC UPS" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=#DCE5EF;fillColor=#1E293B;strokeColor=#64748B;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="580" y="920" width="200" height="60" as="geometry" />
+          <mxGeometry x="580" y="952" width="200" height="60" as="geometry" />
         </mxCell>
         <mxCell id="disks" value="SATA HDDs&#xa;(RAIDZ1 pool: spinners-01)" style="shape=cylinder3;boundedLbl=1;size=10;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=#DCE5EF;fillColor=#1E293B;strokeColor=#64748B;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="860" y="910" width="200" height="80" as="geometry" />
+          <mxGeometry x="860" y="942" width="200" height="80" as="geometry" />
         </mxCell>
 
         <!-- Legend -->
         <mxCell id="legend" value="Legend" style="rounded=1;absoluteArcSize=1;arcSize=12;container=1;collapsible=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#AAB9CA;fillColor=none;strokeColor=#52637A;strokeWidth=1;" vertex="1" parent="1">
-          <mxGeometry x="40" y="880" width="240" height="200" as="geometry" />
+          <mxGeometry x="40" y="912" width="240" height="200" as="geometry" />
         </mxCell>
         <mxCell id="leg1" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=1;fillColor=#283A50;strokeColor=#7F9CC0;strokeWidth=1.5;" vertex="1" parent="legend">
           <mxGeometry x="10" y="30" width="30" height="16" as="geometry" />
@@ -158,24 +166,25 @@
         </mxCell>
 
         <!-- Edges -->
-        <mxCell id="e1" value="Proxmox API (token)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.23;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#9EB4C8;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="tf" target="pve">
+        <mxCell id="e1" value="Proxmox API (token)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.212;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#9EB4C8;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="tf" target="pve">
           <mxGeometry relative="1" as="geometry">
             <mxPoint as="offset" x="0" y="16" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e2" value="SSH → guests (root key)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.38;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#9EB4C8;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="ans" target="pve">
+        <mxCell id="e2" value="SSH → guests (root key)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#9EB4C8;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="ans" target="pve">
           <mxGeometry relative="1" as="geometry">
             <mxPoint as="offset" x="0" y="16" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e3" value="UniFi REST API&#xa;(config snapshot)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#9EB4C8;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="pytools" target="gw">
+        <mxCell id="e3" value="UniFi REST API&#xa;(config snapshot)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#9EB4C8;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="pytools" target="gw">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="140" y="340" />
+              <mxPoint x="28" y="585" />
+              <mxPoint x="28" y="340" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e4" value="Jellyfin · HA UI :8123 · Grafana" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#9EB4C8;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="clients" target="gw">
+        <mxCell id="e4" value="Jellyfin · HA UI :8123 · Grafana" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.95;exitY=1;exitDx=0;exitDy=0;entryX=0.9125;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#9EB4C8;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="clients" target="gw">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e5" value="2.5 GbE VLAN trunk → vmbr0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.32;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#9EB4C8;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="gw" target="pve">
@@ -191,6 +200,19 @@
         </mxCell>
         <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#9EB4C8;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="prom" target="pveexp">
           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#9EB4C8;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="mon" source="prom" target="alertmanager">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="7" y="120" />
+              <mxPoint x="7" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" value="alerts · outbound-only HTTPS&#xa;via UniFi gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#9EB4C8;strokeWidth=1.5;endArrow=classic;endFill=1;dashed=1;dashPattern=4 4;" edge="1" parent="1" source="alertmanager" target="ntfy">
+          <mxGeometry x="0.5" relative="1" as="geometry">
+            <mxPoint as="offset" x="85" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="e9" value="node-exporter :9100" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#6E819A;strokeWidth=1.25;endArrow=classic;endFill=1;dashed=1;dashPattern=4 4;" edge="1" parent="1" source="prom" target="jellyfin">
           <mxGeometry relative="1" as="geometry">
@@ -210,11 +232,15 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e17" value="node-exporter :9100" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.36;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#6E819A;strokeWidth=1.25;endArrow=classic;endFill=1;dashed=1;dashPattern=4 4;" edge="1" parent="1" source="prom" target="k3s">
+        <mxCell id="e17" value="node-exporter :9100" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.93;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.36;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#6E819A;strokeWidth=1.25;endArrow=classic;endFill=1;dashed=1;dashPattern=4 4;" edge="1" parent="1" source="prom" target="k3s">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint as="offset" x="0" y="-24" />
+            <mxPoint as="offset" x="0" y="-16" />
             <Array as="points">
-              <mxPoint x="575" y="580" />
+              <mxPoint x="545.3" y="640" />
+              <mxPoint x="565" y="640" />
+              <mxPoint x="565" y="550" />
+              <mxPoint x="847" y="550" />
+              <mxPoint x="847" y="579.6" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -230,11 +256,12 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e14" value="Zigbee over network TCP :6638" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#9EB4C8;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="z2m" target="slzb">
-          <mxGeometry relative="1" as="geometry">
+          <mxGeometry x="0.28" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1480" y="760" />
               <mxPoint x="1480" y="340" />
             </Array>
+            <mxPoint as="offset" x="-92" />
           </mxGeometry>
         </mxCell>
         <mxCell id="e15" value="USB passthrough" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=11;fontColor=#C0D1E1;labelBackgroundColor=#101827;strokeColor=#9EB4C8;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="ups" target="nut">

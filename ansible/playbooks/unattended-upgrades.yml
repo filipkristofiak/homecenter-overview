@@ -1,0 +1,7 @@
+---
+- name: Enable unattended Debian security updates on all pve-01 guests
+  hosts: pve_lxc
+  become: false # guest root user — no sudo needed
+
+  roles:
+    - unattended_upgrades

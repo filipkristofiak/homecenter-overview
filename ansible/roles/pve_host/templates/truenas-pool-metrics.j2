@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Export TrueNAS ZFS pool health for the node-exporter textfile collector.
+
+Managed by Ansible (pve_host role). Run periodically by truenas-pool-metrics.timer.
+
+Asks the TrueNAS VM through the QEMU guest agent, so no TrueNAS credentials are
+needed. Pools are checked against an expected list: a pool that failed to import
+does not appear in `zpool list` at all (2026-12-10 upgrade incident).
+"""
+import json
+import os
+import subprocess
+import tempfile
+
+TEXTFILE_DIR = "{{ node_exporter_textfile_dir }}"
+OUT_PATH = os.path.join(TEXTFILE_DIR, "truenas.prom")
+VMID = "{{ truenas_vmid }}"
+EXPECTED_POOLS = {{ truenas_expected_pools | to_json }}
+
+
+def guest_pools():
+    """Return {pool: health} from inside the VM, or None if the agent is unreachable."""
+    try:
+        out = subprocess.run(
+            ["qm", "guest", "exec", VMID, "--timeout", "30", "--",
+             "zpool", "list", "-H", "-o", "name,health"],
+            capture_output=True, text=True, timeout=60, check=True,
+        ).stdout
+        result = json.loads(out)
+    except (subprocess.SubprocessError, ValueError):
+        return None
+    if result.get("exitcode") != 0:
+        return None
+    pools = {}
+    for line in result.get("out-data", "").splitlines():
+        name, health = line.split("\t")
+        pools[name] = health
+    return pools
+
+
+def main():
+    pools = guest_pools()
+    lines = [
+        "# HELP truenas_guest_agent_up 1 if the TrueNAS VM answered through the guest agent",
+        "# TYPE truenas_guest_agent_up gauge",
+        "truenas_guest_agent_up " + ("0" if pools is None else "1"),
+        "# HELP truenas_zpool_online 1 if an expected pool is imported and ONLINE",
+        "# TYPE truenas_zpool_online gauge",
+    ]
+    for pool in EXPECTED_POOLS:
+        health = (pools or {}).get(pool, "NOT_IMPORTED" if pools is not None else "UNKNOWN")
+        # concatenated so a brace-percent sequence never appears in this
+        # Jinja-templated file
+        lines.append("truenas_zpool_online{" + 'pool="%s",health="%s"' % (pool, health)
+                     + "} " + ("1" if health == "ONLINE" else "0"))
+
+    fd, tmp = tempfile.mkstemp(dir=TEXTFILE_DIR, suffix=".tmp")
+    with os.fdopen(fd, "w") as f:
+        f.write("\n".join(lines) + "\n")
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, OUT_PATH)
+
+
+if __name__ == "__main__":
+    main()

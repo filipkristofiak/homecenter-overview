@@ -11,6 +11,7 @@ periscope_dist_dir: "{{ lookup('env', 'HOME') }}/projects/tools/lab-deck/dist"
 prometheus_retention: 30d
 
 node_exporter_port: 9100
+alertmanager_port: 9093
 pve_exporter_port: 9221
 
 pve_host: "*.*.*.*"
@@ -25,3 +26,4 @@ prometheus_image_tag: "v3.11.1"
 pve_exporter_image_tag: "3.9.0"
 grafana_image_tag: "12.4.2"
 nginx_image_tag: "1.31.2-alpine"
+alertmanager_image_tag: "v0.35.1"

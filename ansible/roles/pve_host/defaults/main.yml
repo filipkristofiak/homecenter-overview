@@ -1,0 +1,7 @@
+---
+# TrueNAS pool health collector (truenas-pool-metrics)
+truenas_vmid: 100
+# Checked by name: a pool that fails to import is missing from `zpool list`.
+truenas_expected_pools:
+  - spinners-01
+  - boot-pool

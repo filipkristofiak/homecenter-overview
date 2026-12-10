@@ -87,6 +87,13 @@
     mode: "0644"
   notify: Restart monitoring stack
 
+- name: Deploy Alertmanager config
+  template:
+    src: alertmanager.yml.j2
+    dest: "{{ monitoring_dir }}/alertmanager.yml"
+    mode: "0644"
+  notify: Restart monitoring stack
+
 - name: Flush handlers (apply config changes before printing URLs)
   meta: flush_handlers
 
@@ -128,3 +135,4 @@
       - "Prometheus → http://{{ ansible_host }}:{{ prometheus_port }}"
       - "Status     → http://{{ ansible_host }}:{{ status_page_port }}/status"
       - "Periscope  → http://{{ ansible_host }}:{{ periscope_port }}"
+      - "Alertmanager → http://{{ ansible_host }}:{{ alertmanager_port }}"

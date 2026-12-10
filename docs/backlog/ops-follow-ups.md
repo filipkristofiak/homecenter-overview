@@ -2,28 +2,9 @@
 
 ## Alerting
 
-**Alerting rules** — a `rule_files` block now exists and loads
-`roles/monitoring/templates/alerts.yml.j2` (currently NVMe health rules for pve-01,
-see [pve-01-host.md](../runbooks/pve-01-host.md)). Guest-level rules are still
-missing; useful starting points to add to that file:
-
-| Alert | Condition | Why it matters |
-|---|---|---|
-| High disk usage | filesystem > 85% full | LXC disks are fixed-size; no autogrow |
-| High memory | memory used > 90% | containers have hard RAM limits set in Terraform |
-| Node down | target unreachable for > 2m | catches container crashes or network issues |
-
-**Alertmanager** — even with rules defined, Prometheus needs Alertmanager running to
-route alerts somewhere (email, Slack, etc.). Not yet deployed.
-
-- **No push notifications** — rules fire in Prometheus/Grafana but nothing is routed
-  anywhere. Deploying Alertmanager (or Grafana contact points) is the natural next step.
-- LVM-thin pool usage on the host is not yet alerted on (visible via pve-exporter /
-  node exporter filesystem metrics).
-
-| Item | Follow-up |
-|---|---|
-| Alertmanager (email/Slack alerts) | Not yet deployed — needs new LXC or addition to monitoring stack |
+Alertmanager on monitoring-01 pushes alerts to ntfy.sh (deployed 2026-12-10; see
+[pve-01-host.md](../runbooks/pve-01-host.md#alerts)). Rules exist for NVMe health and
+TrueNAS pools; further guest- and host-level alert rules are planned.
 
 ## Status page
 

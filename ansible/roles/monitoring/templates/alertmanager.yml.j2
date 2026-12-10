@@ -1,0 +1,18 @@
+# Managed by Ansible (monitoring role).
+# Delivery is outbound-only HTTPS to ntfy.sh; nothing is exposed to the internet.
+# The topic name is the only access control, so it is random and vaulted
+# (inventory/host_vars/monitoring-01.yml). Alert text reaches ntfy.sh: keep
+# annotations to alert, host and device names.
+route:
+  receiver: ntfy
+  group_by: [alertname, nodename]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 12h
+
+receivers:
+  - name: ntfy
+    webhook_configs:
+      # ntfy's built-in alertmanager template renders title, body and priority.
+      - url: "https://ntfy.sh/{{ ntfy_topic }}?template=alertmanager"
+        send_resolved: true
